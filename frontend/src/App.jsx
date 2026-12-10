@@ -9,7 +9,7 @@ import Grow from './Grow'
 import Crops from './Crops'
 import Dairy from './Dairy'
 import Market from './Market'
-import Weather from './Weather'
+import Weather from "./weather";
 
 import {
   Sprout,
