@@ -1,0 +1,80 @@
+
+from django.urls import path
+
+from .views import (
+    DairyAnimalListCreateView,
+    DairyAnimalDetailView,
+    MilkProductionListCreateView,
+    MilkDeliveryListCreateView,
+    MilkDeliveryDetailView,
+    MilkDeliveryPaymentCreateView,
+    MilkDeliveryPaymentListView,
+    MilkDeliveryB2CPayoutCreateView,
+    MilkDeliveryB2CPayoutListView,
+    CooperativeDairyDashboardView,
+    mpesa_b2c_result_callback,
+    mpesa_b2c_timeout_callback,
+)
+
+urlpatterns = [
+    path(
+        'animals/',
+        DairyAnimalListCreateView.as_view(),
+        name='animal-list-create'
+    ),
+    path(
+        'animals/<int:pk>/',
+        DairyAnimalDetailView.as_view(),
+        name='animal-detail'
+    ),
+    path(
+        'production/',
+        MilkProductionListCreateView.as_view(),
+        name='milk-production'
+    ),
+    path(
+        'deliveries/',
+        MilkDeliveryListCreateView.as_view(),
+        name='milk-deliveries'
+    ),
+    path(
+        'deliveries/<int:pk>/',
+        MilkDeliveryDetailView.as_view(),
+        name='milk-delivery-detail'
+    ),
+    path(
+        'deliveries/<int:delivery_id>/payments/',
+        MilkDeliveryPaymentCreateView.as_view(),
+        name='milk-delivery-payment-create'
+    ),
+    path(
+        'payments/',
+        MilkDeliveryPaymentListView.as_view(),
+        name='milk-delivery-payments'
+    ),
+    path(
+        'deliveries/<int:delivery_id>/payouts/',
+        MilkDeliveryB2CPayoutCreateView.as_view(),
+        name='milk-delivery-b2c-payout-create'
+    ),
+    path(
+        'payouts/',
+        MilkDeliveryB2CPayoutListView.as_view(),
+        name='milk-delivery-b2c-payouts'
+    ),
+    path(
+        'payouts/b2c/result/',
+        mpesa_b2c_result_callback,
+        name='milk-delivery-b2c-result'
+    ),
+    path(
+        'payouts/b2c/timeout/',
+        mpesa_b2c_timeout_callback,
+        name='milk-delivery-b2c-timeout'
+    ),
+    path(
+        'cooperative-dashboard/',
+        CooperativeDairyDashboardView.as_view(),
+        name='cooperative-dairy-dashboard'
+    ),
+]
